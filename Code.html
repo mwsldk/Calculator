@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>  
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Simple Calculator</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            header {
+                background-color: #000000;
+                color: white;
+                padding: 20px;
+                text-align: center;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            }
+            header h1 {
+                font-size: 2em;
+                margin-bottom: 10px;
+            }
+            .header-controls {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+            .header-controls input[type="color"] {
+                width: 50px;
+                height: 35px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            .header-controls button {
+                padding: 8px 16px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 0.9em;
+            }
+            .header-controls button:hover {
+                background-color: #45a049;
+            }
+            .header-controls label {
+                color: white;
+                align-self: center;
+            }
+            body {  
+                font-family: Arial, sans-serif;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                background-color: #f0f0f0;
+                transition: background-color 0.3s ease;
+            }
+            .main-container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex: 1;
+                padding: 20px;
+            }
+            .calculator {
+                background-color: #ffffff;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                text-align: center;
+                min-width: 300px;
+            }
+            .calculator h2 {
+                margin-bottom: 20px;
+                color: #333;
+            }
+            input[type="number"] {
+                width: 120px;
+                padding: 10px;
+                margin: 8px;
+                border: 2px solid #ddd;
+                border-radius: 5px;
+                font-size: 1em;
+                transition: border-color 0.3s;
+            }
+            input[type="number"]:focus {
+                outline: none;
+                border-color: #4CAF50;
+            }
+            select {
+                padding: 10px;
+                margin: 8px;
+                border: 2px solid #ddd;
+                border-radius: 5px;
+                font-size: 1em;
+                cursor: pointer;
+                transition: border-color 0.3s;
+            }
+            select:focus {
+                outline: none;
+                border-color: #4CAF50;
+            }
+            button.calculate-btn {
+                padding: 12px 30px;
+                margin-top: 15px;
+                background-color: #000000;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 1em;
+                font-weight: bold;
+                transition: background-color 0.3s;
+            }
+            button.calculate-btn:hover {
+                background-color: #333;
+            }
+            .result {
+                margin-top: 20px;
+                font-size: 1.3em;  
+                color: #000000;
+                font-weight: bold;
+                padding: 15px;
+                background-color: #f9f9f9;
+                border-radius: 5px;
+                min-height: 40px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1 id="headerTitle">Simple Calculator</h1>
+        </header>
+        <div class="main-container">
+            <div class="calculator">
+                <h2>Calculation</h2>
+                <input type="number" id="num1" placeholder="Number 1">
+                <select id="operator">
+                    <option value="+">+</option>
+                    <option value="-">-</option>
+                    <option value="*">*</option>
+                    <option value="/">/</option>
+                </select>
+                <input type="number" id="num2" placeholder="Number 2">
+                <button class="calculate-btn" onclick="calculate()">Calculate</button>
+                <div class="result" id="result"></div>
+            </div>
+        </div>
+        <script>
+            function calculate() {
+                const num1 = parseFloat(document.getElementById('num1').value);
+                const num2 = parseFloat(document.getElementById('num2').value);
+                const operator = document.getElementById('operator').value;
+                let result;
+
+                if (isNaN(num1) || isNaN(num2)) {
+                    result = "Please enter valid numbers.";
+                } else {
+                    switch (operator) {
+                        case '+':
+                            result = num1 + num2;
+                            break;
+                        case '-':
+                            result = num1 - num2;
+                            break;
+                        case '*':
+                            result = num1 * num2;
+                            break;
+                        case '/':
+                            if (num2 === 0) {
+                                result = "Cannot divide by zero.";
+                            } else {
+                                result = num1 / num2;
+                            }
+                            break;
+                        default:
+                            result = "Invalid operator.";
+                    }
+                }
+
+                document.getElementById('result').textContent = `Result: ${result}`;
+            }
+
+            function updateBgColor() {
+                const newColor = document.getElementById('bgColor').value;
+                document.body.style.backgroundColor = newColor;
+            }
+
+            // Allow Enter key to calculate
+            document.getElementById('num2').addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    calculate();
+                }
+            });
+        </script>
+    </body>
+</html>
